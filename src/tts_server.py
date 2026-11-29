@@ -19,8 +19,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import edge_tts
-import soundfile as sf
-from kokoro_onnx import Kokoro
+
+try:
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+except ImportError:
+    sf = None
+    Kokoro = None
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = Path(os.environ.get("KOKORO_MODEL", ROOT / "models" / "kokoro-v1.0.int8.onnx"))
@@ -37,10 +42,14 @@ KOKORO_VOICES = {
     "hi": ("hf_alpha", "hi"),
 }
 
-print(f"Loading offline fallback Kokoro-82M ONNX from {MODEL_PATH}...", flush=True)
-t0 = time.perf_counter()
-KOKORO = Kokoro(str(MODEL_PATH), str(VOICES_PATH))
-print(f"TTS ready in {time.perf_counter() - t0:.2f}s (Primary: Edge Neural hi-IN-SwaraNeural / en-IN-NeerjaExpressiveNeural; Fallback: Kokoro-82M)", flush=True)
+KOKORO = None
+if Kokoro is not None and MODEL_PATH.exists() and VOICES_PATH.exists():
+    print(f"Loading offline fallback Kokoro-82M ONNX from {MODEL_PATH}...", flush=True)
+    t0 = time.perf_counter()
+    KOKORO = Kokoro(str(MODEL_PATH), str(VOICES_PATH))
+    print(f"TTS ready in {time.perf_counter() - t0:.2f}s (Primary: Edge Neural; Offline Fallback: Kokoro-82M)", flush=True)
+else:
+    print("TTS ready (Primary: Edge Neural hi-IN-SwaraNeural / en-IN-NeerjaExpressiveNeural)", flush=True)
 
 CACHE: OrderedDict[tuple[str, str], tuple[bytes, str, str]] = OrderedDict()
 MAX_CACHE = 48
@@ -59,6 +68,8 @@ async def _edge_synthesize(text: str, voice: str) -> bytes:
 
 
 def _kokoro_synthesize(text: str, lang: str) -> bytes:
+    if KOKORO is None or sf is None:
+        raise RuntimeError("Offline Kokoro-82M model not installed in this environment")
     voice, phoneme_lang = KOKORO_VOICES.get(lang, KOKORO_VOICES["en"])
     samples, sr = KOKORO.create(text, voice=voice, speed=0.96, lang=phoneme_lang)
     buf = io.BytesIO()

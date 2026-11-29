@@ -3,4 +3,10 @@ services:
     build: .
     ports:
       - "3000:3000"
+    environment:
+      - PORT=3000
+      - OLLAMA_URL=${OLLAMA_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen3:4b-instruct}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
