@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SAHARA — Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page { size: 1280px 720px; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: #FAF8F4;
+      color: #171816;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 58px 72px;
+      background: #FAF8F4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      border-bottom: 1px solid rgba(23,24,22,0.08);
+    }
+    .slide:last-child { page-break-after: auto; }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #1F5C42;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 76px;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      margin-top: 14px;
+    }
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 50px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+    }
+    h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #171816; }
+    p, li { font-size: 18px; line-height: 1.5; color: #3A3C38; }
+    ul { padding-left: 20px; display: grid; gap: 10px; }
+    .subtitle { font-size: 24px; color: #4E514C; max-width: 920px; margin-top: 18px; line-height: 1.45; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 26px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid rgba(23,24,22,0.12);
+      border-radius: 18px;
+      padding: 24px 26px;
+    }
+    .card.accent { background: #E9F3EE; border-color: rgba(31,92,66,0.28); }
+    .stat-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 46px;
+      font-weight: 600;
+      color: #1F5C42;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 22px; background: #FFFFFF; border-radius: 14px; overflow: hidden; border: 1px solid rgba(23,24,22,0.12); }
+    th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid rgba(23,24,22,0.09); font-size: 16px; }
+    th { background: #F2EEE6; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #5C5E59; }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #5C5E59;
+      border-top: 1px solid rgba(23,24,22,0.1);
+      padding-top: 16px;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide">
+    <div>
+      <span class="eyebrow">FAMILY ELDERCARE SAAS · VOICE-FIRST HEALTHCARE ACCESS</span>
+      <h1>SAHARA</h1>
+      <p class="subtitle">Turn any prescription into a hands-free Hindi &amp; English voice medicine companion for elderly parents — and a live peace-of-mind studio for their family caregivers.</p>
+      <div class="grid-3" style="margin-top: 44px;">
+        <div class="card accent">
+          <h3>Voice-First for Parents</h3>
+          <p>Hands-free Wispr Flow dictation, local Qwen3-4B reasoning, and warm native Hindi &amp; Indian English neural voice.</p>
+        </div>
+        <div class="card">
+          <h3>Double-Dose &amp; Refill Safety</h3>
+          <p>Visual pill cues, meal rules, server-enforced 409 double-dose lock, and 1-tap WhatsApp local chemist refills.</p>
+        </div>
+        <div class="card">
+          <h3>Doctor-Ready Caregiver Loop</h3>
+          <p>Live 5-second Parent–Caregiver sync, missed-dose escalations, BP/sugar check-ins, and 1-page Doctor Visit PDF.</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>SAHARA — Conversational Voice Medicine Companion</span>
+      <span class="mono">01 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM & SOLUTION -->
+  <section class="slide">
+    <div>
+      <span class="eyebrow">1 · PROBLEM &amp; SOLUTION</span>
+      <h2>Why phone reminders fail elderly chronic patients</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>The Real-World Problem</h3>
+          <ul>
+            <li><strong>Tiny UI &amp; English friction:</strong> Older adults taking 4–8 daily pills struggle to type drug names like Amlodipine or Metformin.</li>
+            <li><strong>Dangerous double-dosing:</strong> Forgetting whether a morning tablet was already taken leads to accidental double doses.</li>
+            <li><strong>Zero family visibility:</strong> Adult children in another city or abroad don't know when Mom skips 3 days or runs out of pills on Sunday night.</li>
+            <li><strong>Doctor visit guesswork:</strong> Cardiologists ask about 90-day adherence and BP trends; patients can only guess.</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h3>How SAHARA Solves It</h3>
+          <ul>
+            <li><strong>30-Second Prescription Onboarding:</strong> Upload/paste a prescription or dictate with Wispr Flow to auto-extract doses, 1-0-1/OD/HS timings, meal rules, and baseline vitals.</li>
+            <li><strong>Conversational Voice AI:</strong> Parents ask naturally in Hindi or English; SAHARA reads live screen state and answers aloud in studio neural voice.</li>
+            <li><strong>Server-Enforced Double-Dose Guard:</strong> Locks taken doses with exact timestamps and auto-decrements pill stock.</li>
+            <li><strong>Caregiver Studio &amp; Doctor PDF:</strong> Live adherence KPIs, chemist WhatsApp refills, and printable 7-day clinical reports.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>SAHARA — Problem &amp; Solution</span>
+      <span class="mono">02 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: WHO IT IS FOR & MARKET SIZE -->
+  <section class="slide">
+    <div>
+      <span class="eyebrow">2 · WHO IT IS FOR &amp; MARKET SIZE</span>
+      <h2>Built for elderly parents. Paid for by their children.</h2>
+      <div class="grid-3">
+        <div class="card accent">
+          <div class="stat-num">149M</div>
+          <h3>Elderly Indians (2022)</h3>
+          <p>10.5% of India's population is aged 60+ (UNFPA India Ageing Report 2023 &amp; IIPS).</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">347M</div>
+          <h3>Projected by 2050</h3>
+          <p>Doubling to 20.8% of India's population, surpassing children aged 0–15 by 2046.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">₹249/mo</div>
+          <h3>Family SaaS Pricing</h3>
+          <p>0.1% of urban/NRI-supported elderly households (150k families) = ~₹45 Cr ($5.4M) ARR.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top: 22px;">
+        <div class="card">
+          <h3>Primary Buyer: Urban &amp; NRI Adult Children</h3>
+          <p>Working children living away from aging parents who pay for daily adherence peace of mind, missed-dose alerts, and doctor-visit summaries.</p>
+        </div>
+        <div class="card">
+          <h3>Distribution Partner: Local Chemists &amp; Clinics</h3>
+          <p>Neighbourhood pharmacies depend on ₹2,000–₹8,000/month chronic refill retention and onboard elderly buyers in 30 seconds via SAHARA.</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>Source: UNFPA India Ageing Report 2023 (with IIPS)</span>
+      <span class="mono">03 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: DEPENDENCIES & RESILIENCE -->
+  <section class="slide">
+    <div>
+      <span class="eyebrow">3 · WHAT IT DEPENDS ON</span>
+      <h2>Zero-key architecture with graceful fallbacks at every layer</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Primary Engine</th>
+            <th>If It Gets Costly or Stops Working</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Voice Dictation Input</strong></td>
+            <td>Wispr Flow (OS-level hands-free auto-send)</td>
+            <td>Built-in browser Web Speech API + 1-tap personalized prompt chips + typing always work.</td>
+          </tr>
+          <tr>
+            <td><strong>Conversational AI &amp; Personalization</strong></td>
+            <td>Local Ollama (qwen3:4b-instruct, 2.5 GB, $0 cost)</td>
+            <td>Built-in deterministic Hinglish/English conversational engine (src/core.js) answers offline.</td>
+          </tr>
+          <tr>
+            <td><strong>Neural Voice Output (TTS)</strong></td>
+            <td>Edge Neural (hi-IN-SwaraNeural &amp; en-IN-NeerjaExpressiveNeural)</td>
+            <td>Automatic offline fallback to local open-source Kokoro-82M ONNX (88 MB, Apache 2.0), then browser speech.</td>
+          </tr>
+          <tr>
+            <td><strong>Prescription Parsing</strong></td>
+            <td>Zero-key Indian Rx parser (1-0-1, OD, BD, HS, BP/Sugar)</td>
+            <td>Optional GEMINI_API_KEY adds handwritten photo OCR; text upload, dictation &amp; 1-click demo need no key.</td>
+          </tr>
+          <tr>
+            <td><strong>Backend &amp; Sync</strong></td>
+            <td>Zero-dependency Node HTTP server + atomic JSON store</td>
+            <td>Clean store interface ready to swap to SQLite/Postgres without changing frontend or API contracts.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot">
+      <span>Runs in one command: docker compose up --build (zero secret keys required)</span>
+      <span class="mono">04 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: LAUNCH PLAN -->
+  <section class="slide">
+    <div>
+      <span class="eyebrow">4 · LAUNCH PLAN</span>
+      <h2>From first 50 pilot families to nationwide chronic care</h2>
+      <div class="grid-3">
+        <div class="card accent">
+          <h3>Phase 1 · Weeks 1–4</h3>
+          <p><strong>Pilot with 3–5 local chemists &amp; 2 clinics</strong> to onboard 50 chronic BP/diabetes patients in 30 seconds each, plus an NRI caregiver beta via WhatsApp/Reddit communities.</p>
+        </div>
+        <div class="card">
+          <h3>Phase 2 · Months 2–4</h3>
+          <p><strong>Prove retention &amp; revenue:</strong> track weekly active families (≥5 days/week), Week-1 vs. Week-4 adherence lift, WhatsApp chemist refill volume, and ₹249/mo Caregiver Studio conversion.</p>
+        </div>
+        <div class="card">
+          <h3>Phase 3 · Months 5–12</h3>
+          <p><strong>Zero-app scale:</strong> add Tamil, Telugu, Marathi, Bengali &amp; Gujarati neural voices, automated WhatsApp Business voice-note reminders, and B2B multi-patient clinic dashboards.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 24px;">
+        <h3>Prototype Readiness Today</h3>
+        <p>5,500+ lines of original code · 26 passing automated unit &amp; API tests · 1-command Docker startup · 1-click Sample Prescription demo · Hands-free Wispr Flow + local Qwen3-4B + Indian Neural Voice.</p>
+      </div>
+    </div>
+    <div class="foot">
+      <span>SAHARA — Launch Plan</span>
+      <span class="mono">05 / 05</span>
+    </div>
+  </section>
+
+</body>
+</html>
