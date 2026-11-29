@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sahara-companion
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: TTS_PORT
+        value: "3001"
+      - key: TTS_URL
+        value: "http://127.0.0.1:3001"
