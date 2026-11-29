@@ -7,3 +7,4 @@ models
 tests
 docs
 *.md
+__pycache__
