@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sahara-companion",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-16",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SAHARA_KV",
+      "id": "ed3649879b52493fbaacd8b44177181e"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}

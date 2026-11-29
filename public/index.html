@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAHARA — Conversational Voice Medicine Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="8" fill="currentColor" opacity="0.12"/>
+            <path d="M14 7v14M7 14h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="wordmark">SAHARA</h1>
+          <p class="eyebrow" data-i18n="tagline">VOICE CARE COMPANION</p>
+        </div>
+      </div>
+
+      <nav class="nav-controls" aria-label="Workspace controls">
+        <div class="pill-switch" role="group" aria-label="View Mode">
+          <button type="button" id="mode-onboarding" class="pill-opt" aria-pressed="false" data-i18n="modeOnboarding">Setup</button>
+          <button type="button" id="mode-parent" class="pill-opt" aria-pressed="true" data-i18n="modeParent">Parent Companion</button>
+          <button type="button" id="mode-caregiver" class="pill-opt" aria-pressed="false" data-i18n="modeCaregiver">Caregiver Studio</button>
+        </div>
+
+        <div class="pill-switch compact" role="group" aria-label="Language">
+          <button type="button" id="lang-hi" class="pill-opt" aria-pressed="true">हिन्दी</button>
+          <button type="button" id="lang-en" class="pill-opt" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" id="switch-family-btn" class="family-badge" title="Switch or create family workspace">
+          <span class="live-dot" id="live-dot" aria-hidden="true"></span>
+          <span class="mono" id="family-code-display">DEMO</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+      </nav>
+    </div>
+
+    <form id="family-switcher" class="family-drawer" hidden>
+      <div class="family-drawer-inner">
+        <span class="eyebrow" data-i18n="familyCodeLabel">FAMILY WORKSPACE</span>
+        <input id="family-code-input" type="text" placeholder="Enter code (e.g. DEMO)" aria-label="Family code">
+        <button type="submit" class="btn primary sm" data-i18n="joinFamily">Open</button>
+        <button type="button" id="create-family-btn" class="btn ghost sm" data-i18n="newFamily">+ New Family</button>
+      </div>
+    </form>
+  </header>
+
+  <main id="app-main" class="shell">
+    <div id="toast" class="toast no-print" aria-live="polite" hidden></div>
+
+    <!-- ================= ONBOARDING PAGE ================= -->
+    <section id="onboarding-view" class="onboarding-layout no-print" hidden>
+      <div class="onboard-hero">
+        <span class="eyebrow">30-SECOND FAMILY SETUP · PRESCRIPTION TO VOICE DASHBOARD</span>
+        <h2 class="editorial-title">Turn any prescription or doctor report into a voice-first care dashboard.</h2>
+        <p class="hero-sub">Upload a prescription, paste a doctor's note, or dictate with Wispr Flow — SAHARA extracts medicines, meal rules, stock alerts, and vitals automatically.</p>
+      </div>
+
+      <!-- 1-Click Demo & Sample Data Callout -->
+      <div class="demo-callout">
+        <div class="demo-callout-copy">
+          <span class="eyebrow">DEMO &amp; QUICK PREVIEW</span>
+          <p><strong>In a demo or don't have a prescription handy right now?</strong> Load our realistic sample prescription &amp; lab report in one click to preview how SAHARA builds the full dashboard — or jump straight into our 7-day pre-seeded demo.</p>
+        </div>
+        <div class="demo-callout-actions">
+          <button type="button" id="load-sample-rx-btn" class="btn primary sm">Load Sample Prescription (1-Click)</button>
+          <button type="button" id="open-live-demo-btn" class="btn ghost sm">Open 7-Day Live Demo</button>
+        </div>
+      </div>
+
+      <div class="onboard-grid">
+        <!-- Left: Limited Input + Prescription Upload -->
+        <div class="surface-card onboard-input-card">
+          <span class="eyebrow">STEP 1 · PATIENT &amp; PRESCRIPTION</span>
+          <h3 class="section-heading">Add basic details &amp; upload report</h3>
+
+          <div class="form-grid">
+            <label>
+              <span>Patient Name</span>
+              <input id="ob-patient" type="text" placeholder="e.g. Mrs. Sunita Sharma">
+            </label>
+            <label>
+              <span>Caregiver Name</span>
+              <input id="ob-caregiver" type="text" placeholder="e.g. Aarav">
+            </label>
+            <label>
+              <span>Caregiver WhatsApp (optional)</span>
+              <input id="ob-caregiver-phone" type="tel" placeholder="919876543210">
+            </label>
+            <label>
+              <span>Local Chemist (optional)</span>
+              <input id="ob-chemist" type="text" placeholder="e.g. Sharma Medical">
+            </label>
+          </div>
+
+          <div class="upload-zone" id="rx-upload-zone">
+            <label for="rx-file-input" class="upload-label">
+              <span class="eyebrow">PRESCRIPTION OR DOCTOR REPORT</span>
+              <strong>Upload a file (.txt, .md, .csv, or prescription image)</strong>
+              <span class="upload-sub">Text reports parse instantly with zero API keys; prescription photos use Gemini Vision if configured.</span>
+              <input id="rx-file-input" type="file" accept=".txt,.md,.csv,.json,image/*">
+            </label>
+            <p id="rx-file-status" class="upload-status" hidden></p>
+          </div>
+
+          <label class="rx-textarea-label">
+            <span>Or paste / dictate prescription &amp; doctor report with Wispr Flow</span>
+            <textarea id="ob-rx-text" rows="6" placeholder="Example:&#10;Patient: Mrs. Sunita Sharma&#10;Vitals: BP 138/86, Fasting Sugar 128&#10;1. Tab Amlodipine 5mg — OD morning after breakfast — 30 tabs&#10;2. Tab Metformin 500mg — 1-0-1 after food — 30 tabs"></textarea>
+          </label>
+
+          <div class="btn-row">
+            <button type="button" id="parse-rx-btn" class="btn ghost">Extract Medicines &amp; Vitals</button>
+            <button type="button" id="ob-dictate-btn" class="btn ghost">Speak Prescription</button>
+          </div>
+        </div>
+
+        <!-- Right: Live Extracted Dashboard Preview -->
+        <div class="surface-card onboard-preview-card">
+          <div class="card-head-row">
+            <div>
+              <span class="eyebrow">STEP 2 · LIVE EXTRACTED PREVIEW</span>
+              <h3 class="section-heading">Your Generated Care Plan</h3>
+            </div>
+            <span class="tag ok mono" id="ob-count-badge">0 medicines</span>
+          </div>
+
+          <div id="ob-vitals-preview" class="ob-vitals-strip" hidden></div>
+          <div id="ob-meds-preview" class="stack">
+            <p class="empty">Upload a prescription, paste/dictate text, or click <strong>Load Sample Prescription (1-Click)</strong> above to preview your generated dashboard.</p>
+          </div>
+
+          <div class="onboard-cta-bar">
+            <button type="button" id="generate-dashboard-btn" class="btn primary" disabled>Generate SAHARA Dashboard →</button>
+            <p class="onboard-footnote">Creates a private shareable Family Code with live Parent Companion + Caregiver Studio sync.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARENT VOICE COMPANION ================= -->
+    <section id="parent-view" class="parent-layout no-print">
+      <!-- Left Sticky Column: Conversational Voice AI Sanctuary -->
+      <aside class="voice-sanctuary">
+        <div class="sanctuary-card">
+          <div class="sanctuary-head">
+            <span class="eyebrow" id="voice-eyebrow" data-i18n="voiceReady">VOICE AI COMPANION · LIVE</span>
+            <div class="voice-toggles">
+              <button type="button" id="autosend-btn" class="icon-pill" aria-pressed="true" title="Auto-send Wispr Flow dictation without clicking Ask">
+                <span class="dot-ind"></span><span data-i18n="autoSend">Wispr Auto</span>
+              </button>
+              <button type="button" id="voice-btn" class="icon-pill" aria-pressed="true" title="Toggle voice responses">
+                <span class="dot-ind"></span><span data-i18n="voiceOn">Voice On</span>
+              </button>
+              <button type="button" id="notify-btn" class="icon-pill" aria-pressed="false" title="Browser notifications">
+                <span data-i18n="notifyOn">Alerts</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Conversational Voice Orb -->
+          <div class="orb-stage">
+            <button type="button" id="speak-btn" class="voice-orb" aria-label="Speak to SAHARA">
+              <span class="orb-ring ring-1" aria-hidden="true"></span>
+              <span class="orb-ring ring-2" aria-hidden="true"></span>
+              <span class="orb-core">
+                <span class="waveform" id="orb-waveform" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </span>
+                <span class="orb-label" id="orb-label" data-i18n="speak">Tap to Talk</span>
+              </span>
+            </button>
+            <p class="voice-state-text" id="voice-state-text" data-i18n="voicePromptSub">Ask anything about today's medicines — SAHARA answers in voice.</p>
+
+            <!-- Voice Playback Controls (Voice-first, collapsible scrollable history) -->
+            <div class="voice-playback" id="voice-playback" hidden>
+              <button type="button" id="replay-voice-btn" class="btn ghost sm" data-i18n="replayVoice">Replay Voice</button>
+              <button type="button" id="stop-voice-btn" class="btn ghost sm" data-i18n="stopVoice">Stop</button>
+              <button type="button" id="toggle-caption-btn" class="btn ghost sm" aria-pressed="false" data-i18n="showHistory">History</button>
+            </div>
+            <div id="last-user-msg" class="last-user-pill" hidden>
+              <span class="eyebrow">YOU</span>
+              <span id="last-user-text"></span>
+            </div>
+            <div id="chat-history-drawer" class="chat-drawer" hidden aria-label="Conversation history"></div>
+          </div>
+
+          <!-- Confirmation Card (only when saving a new medicine) -->
+          <div id="ask-card" class="confirm-box" hidden>
+            <p id="ask-text" class="confirm-text"></p>
+            <div class="btn-row">
+              <button type="button" id="ask-yes" class="btn primary" data-i18n="yes">Yes, Save</button>
+              <button type="button" id="ask-no" class="btn ghost" data-i18n="no">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Wispr Flow / Voice Dictation Input -->
+          <form id="text-form" class="dictation-bar">
+            <label for="typed-input" class="sr-only">Ask SAHARA or dictate with Wispr Flow</label>
+            <input id="typed-input" type="text" list="medicine-names" autocomplete="off"
+                   placeholder="Dictate with Wispr Flow or ask SAHARA...">
+            <button type="submit" class="btn primary send-btn" data-i18n="askBtn">Ask</button>
+          </form>
+          <datalist id="medicine-names"></datalist>
+
+          <!-- One-Tap Conversational Voice Prompts -->
+          <div class="prompt-chips" id="prompt-chips">
+            <button type="button" class="prompt-chip" data-prompt-en="Which medicines are pending today?" data-prompt-hi="Aaj kaunsi dawai bachi hai?">Which medicines are pending today?</button>
+            <button type="button" class="prompt-chip" data-prompt-en="Did I take my BP medicine?" data-prompt-hi="Kya maine BP ki dawai le li?">Did I take my BP medicine?</button>
+            <button type="button" class="prompt-chip" data-prompt-en="Any refills needed?" data-prompt-hi="Kaunsi dawai khatam hone wali hai?">Any refills needed?</button>
+            <button type="button" class="prompt-chip" data-prompt-en="What was my last BP?" data-prompt-hi="Mera aakhri BP kaisa tha?">What was my last BP?</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Today's Care Timeline & Quick Vitals -->
+      <div class="care-stream">
+        <div class="hero-strip">
+          <div>
+            <p class="eyebrow" id="today-date-eyebrow"></p>
+            <h2 class="editorial-title" id="parent-greeting">Namaste</h2>
+            <p class="hero-sub" id="parent-hero-sub"></p>
+          </div>
+          <div class="progress-ring-wrap" aria-label="Today's dose progress">
+            <svg viewBox="0 0 80 80" width="76" height="76" class="progress-ring">
+              <circle cx="40" cy="40" r="33" class="ring-track"/>
+              <circle cx="40" cy="40" r="33" class="ring-fill" id="parent-ring-fill" stroke-dasharray="207.3" stroke-dashoffset="207.3"/>
+            </svg>
+            <span class="ring-label mono" id="parent-progress-badge">0/0</span>
+          </div>
+        </div>
+
+        <div class="section-bar">
+          <h3 class="section-heading" data-i18n="remindersTitle">Today's Schedule</h3>
+          <span class="eyebrow" id="sync-status">LIVE SYNC</span>
+        </div>
+        <div id="reminders" class="med-timeline"></div>
+
+        <!-- 5-Second Health Check-in -->
+        <section class="surface-card checkin-card">
+          <div class="card-head-row">
+            <div>
+              <span class="eyebrow">DAILY WELLNESS</span>
+              <h3 class="section-heading" data-i18n="checkinTitle">5-Second Health Check-in</h3>
+            </div>
+            <button type="button" id="vitals-speak-btn" class="btn ghost sm" data-i18n="vitalsSpeak">Speak BP/Sugar</button>
+          </div>
+          <div class="feeling-row" id="feeling-chips">
+            <button type="button" class="feel-chip" data-symptom="good" aria-pressed="false" data-i18n="feelGood">Feeling good</button>
+            <button type="button" class="feel-chip" data-symptom="dizzy" aria-pressed="false" data-i18n="feelDizzy">Dizzy</button>
+            <button type="button" class="feel-chip" data-symptom="tired" aria-pressed="false" data-i18n="feelTired">Tired</button>
+            <button type="button" class="feel-chip" data-symptom="headache" aria-pressed="false" data-i18n="feelHeadache">Headache</button>
+          </div>
+          <form id="vitals-voice-form" class="dictation-bar">
+            <input id="vitals-voice-input" type="text" autocomplete="off"
+                   placeholder="e.g. BP 130/80, sugar 118, feeling good" aria-label="BP and Sugar check-in">
+            <button type="submit" class="btn primary send-btn" data-i18n="vitalsSave">Save</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= CAREGIVER STUDIO ================= -->
+    <section id="caregiver-view" class="caregiver-layout" hidden>
+      <!-- Top Editorial Summary + KPIs -->
+      <div class="cg-header no-print">
+        <div>
+          <span class="eyebrow">CAREGIVER STUDIO · REAL-TIME ADHERENCE</span>
+          <h2 class="editorial-title" id="cg-patient-title">Family Care Dashboard</h2>
+        </div>
+        <div class="cg-header-actions">
+          <button type="button" id="copy-parent-link-btn" class="btn ghost sm" data-i18n="copyParentLink">Copy Parent Link</button>
+          <a id="wa-digest-link" class="btn primary sm" target="_blank" rel="noopener noreferrer" data-i18n="sendWaDigest">WhatsApp Digest</a>
+          <button type="button" id="print-report-btn" class="btn ghost sm" data-i18n="printDoctorReport">Print Doctor PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip no-print" aria-label="Adherence KPIs">
+        <article class="kpi-tile">
+          <span class="eyebrow" data-i18n="kpiToday">TODAY'S DOSES</span>
+          <strong class="kpi-num mono" id="kpi-today">0/0</strong>
+        </article>
+        <article class="kpi-tile">
+          <span class="eyebrow" data-i18n="kpiAdherence">7-DAY ADHERENCE</span>
+          <strong class="kpi-num mono" id="kpi-adherence">0%</strong>
+        </article>
+        <article class="kpi-tile">
+          <span class="eyebrow" data-i18n="kpiStreak">CURRENT STREAK</span>
+          <strong class="kpi-num mono" id="kpi-streak">0d</strong>
+        </article>
+        <article class="kpi-tile">
+          <span class="eyebrow" data-i18n="kpiAlerts">OPEN ALERTS</span>
+          <strong class="kpi-num mono" id="kpi-alerts">0</strong>
+        </article>
+      </div>
+
+      <div class="cg-grid">
+        <!-- Left Column: Alerts + Remote Schedule Manager -->
+        <div class="cg-col-main no-print">
+          <section class="surface-card">
+            <div class="card-head-row">
+              <div>
+                <span class="eyebrow">ATTENTION REQUIRED</span>
+                <h3 class="section-heading" data-i18n="alertsTitle">Escalations & Refills</h3>
+              </div>
+            </div>
+            <div id="caregiver-alerts" class="stack"></div>
+          </section>
+
+          <section class="surface-card">
+            <div class="card-head-row">
+              <div>
+                <span class="eyebrow">REMOTE PRESCRIPTION SYNC</span>
+                <h3 class="section-heading" data-i18n="scheduleManagerTitle">Medicine Schedule</h3>
+              </div>
+              <button type="button" id="toggle-add-med-btn" class="btn primary sm" data-i18n="addMedBtn">+ Add Medicine</button>
+            </div>
+
+            <form id="med-form" class="med-editor" hidden>
+              <input type="hidden" id="med-edit-id">
+              <div class="form-grid">
+                <label>
+                  <span>Medicine Name</span>
+                  <input id="med-name" type="text" required placeholder="e.g. Amlodipine (BP)">
+                </label>
+                <label>
+                  <span>Scheduled Time</span>
+                  <input id="med-time" type="time" required value="08:00">
+                </label>
+                <label>
+                  <span>Dosage</span>
+                  <input id="med-dosage" type="text" placeholder="e.g. 1 tablet (5mg)" value="1 tablet">
+                </label>
+                <label>
+                  <span>Meal Rule</span>
+                  <select id="med-meal">
+                    <option value="after_food">After food / खाने के बाद</option>
+                    <option value="before_food">Before food / खाने से पहले</option>
+                    <option value="empty_stomach">Empty stomach / खाली पेट</option>
+                    <option value="any">Anytime / कभी भी</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Pills Remaining</span>
+                  <input id="med-stock" type="number" min="0" max="500" value="30">
+                </label>
+                <label>
+                  <span>Pill Shape</span>
+                  <select id="med-shape">
+                    <option value="round">Round</option>
+                    <option value="oval">Oval</option>
+                    <option value="capsule">Capsule</option>
+                    <option value="square">Square</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="color-row">
+                <span class="eyebrow">PILL COLOR</span>
+                <div id="color-swatches" class="swatches"></div>
+                <input type="hidden" id="med-color" value="#f4a6b8">
+              </div>
+
+              <div class="photo-row">
+                <label class="file-pick">
+                  <span>Optional Pill Photo (auto-resized):</span>
+                  <input id="med-photo-input" type="file" accept="image/*">
+                </label>
+                <img id="med-photo-preview" class="photo-thumb" alt="Pill preview" hidden>
+                <button type="button" id="med-photo-clear" class="btn ghost sm" hidden>Remove</button>
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn primary sm" data-i18n="saveMedBtn">Save Medicine</button>
+                <button type="button" id="cancel-med-btn" class="btn ghost sm" data-i18n="cancelBtn">Cancel</button>
+              </div>
+            </form>
+
+            <div id="caregiver-meds" class="stack"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: Doctor Visit Report + Profile -->
+        <div class="cg-col-side">
+          <section class="surface-card report-sheet" id="doctor-report">
+            <div class="report-top">
+              <div>
+                <span class="eyebrow">CLINICAL SUMMARY</span>
+                <h3 class="editorial-sub" data-i18n="doctorReportTitle">Doctor Visit Report</h3>
+                <p class="report-meta" id="report-meta"></p>
+              </div>
+              <div class="report-badge mono" id="report-score">0%</div>
+            </div>
+
+            <p class="report-insight" id="report-insight"></p>
+
+            <h4 class="report-subhead" data-i18n="reportMedsHeading">7-Day Medication Adherence</h4>
+            <div class="table-wrap">
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Medicine</th>
+                    <th>Schedule</th>
+                    <th>7-Day</th>
+                    <th>Stock</th>
+                  </tr>
+                </thead>
+                <tbody id="report-meds-body"></tbody>
+              </table>
+            </div>
+
+            <h4 class="report-subhead" data-i18n="reportVitalsHeading">Recent Vitals & Symptoms</h4>
+            <div class="table-wrap">
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>BP</th>
+                    <th>Sugar</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="report-vitals-body"></tbody>
+              </table>
+            </div>
+
+            <p class="report-footnote">Generated by SAHARA Family Care Companion. Observational adherence & self-reported vitals; consult a physician for dosage changes.</p>
+          </section>
+
+          <section class="surface-card no-print">
+            <span class="eyebrow">CONTACTS & PHARMACY</span>
+            <h3 class="section-heading" data-i18n="profileTitle">Family & Local Chemist</h3>
+            <form id="profile-form" class="form-grid compact-grid">
+              <label>
+                <span>Patient Name</span>
+                <input id="prof-patient" type="text" required>
+              </label>
+              <label>
+                <span>Caregiver Name</span>
+                <input id="prof-caregiver" type="text">
+              </label>
+              <label>
+                <span>Caregiver WhatsApp</span>
+                <input id="prof-caregiver-phone" type="tel" placeholder="919876543210">
+              </label>
+              <label>
+                <span>Local Chemist</span>
+                <input id="prof-chemist" type="text" placeholder="Sharma Medical">
+              </label>
+              <label>
+                <span>Chemist WhatsApp</span>
+                <input id="prof-chemist-phone" type="tel" placeholder="919811112222">
+              </label>
+              <div class="form-submit-cell">
+                <button type="submit" class="btn primary sm" data-i18n="saveProfileBtn">Save Profile</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="banner" class="alert-overlay no-print" role="alert" hidden>
+    <div class="alert-dialog">
+      <span class="eyebrow">MEDICINE REMINDER</span>
+      <p id="banner-text" class="editorial-title"></p>
+      <button type="button" id="banner-ok" class="btn primary" data-i18n="dismiss">Understood</button>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <p data-i18n="disclaimer">SAHARA is a voice medicine companion. Always consult your doctor before changing any medication or dosage.</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
